@@ -1,0 +1,19 @@
+{
+    "files.exclude": {
+        "**/.git": true,
+        "**/.svn": true,
+        "**/.hg": true,
+        "**/.jj": true,
+        "**/.DS_Store": true,
+        "**/Thumbs.db": true,
+        "**/flutter/ephemeral": true,
+        "**/Flutter/ephemeral": true,
+        "**/.symlinks": true,
+        "**/.plugin_symlinks": true,
+        "**/c:\\Users\\user\\Desktop\\SEM 6\\2. CST688\\resume.aux": true,
+        "**/c:\\Users\\user\\Desktop\\SEM 6\\2. CST688\\resume.log": true,
+        "**/c:\\Users\\user\\Desktop\\SEM 6\\2. CST688\\resume.gz": true,
+        "**/c:\\Users\\user\\Desktop\\SEM 6\\2. CST688\\resume.out": true
+    },
+    "cmake.sourceDirectory": "C:/Users/user/Desktop/SEM 5/1.CSP600/borneo_speak/linux"
+}
