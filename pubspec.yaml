@@ -16,6 +16,7 @@ dependencies:
   sqflite: ^2.4.4+2
   path_provider: ^2.1.6
   path: ^1.9.1
+  record: ^7.2.0
 
 dev_dependencies:
   flutter_test:
@@ -34,6 +35,7 @@ flutter:
     - assets/models/decoder_model.onnx
     - assets/models/vocab.json
     - assets/models/source.spm
+    - assets/asr/
 
 flutter_native_splash:
   color: "#121212"

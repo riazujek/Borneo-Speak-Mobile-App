@@ -51,4 +51,16 @@ class DatabaseHelper {
       limit: 20,
     );
   }
+
+  Future<String?> exactDefinition(String word) async {
+    final db = await instance.database;
+    final rows = await db.query(
+      'dictionary',
+      where: 'LOWER(iban_word) = ?',
+      whereArgs: [word.toLowerCase()],
+      limit: 1,
+    );
+    if (rows.isEmpty) return null;
+    return rows.first['english_definition'] as String?;
+  }
 }

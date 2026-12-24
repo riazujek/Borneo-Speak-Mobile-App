@@ -1,0 +1,25 @@
+{
+  "labels": [
+    "makai",
+    "ngirup",
+    "tinduk",
+    "bejalai",
+    "manah",
+    "rumah",
+    "ai",
+    "pagi",
+    "gari",
+    "terima_kasih",
+    "_silence"
+  ],
+  "silence_label": "_silence",
+  "sample_rate": 16000,
+  "window_samples": 32000,
+  "input_name": "audio",
+  "input_shape": [
+    1,
+    32000
+  ],
+  "output_name": "logits",
+  "notes": "Feed raw mono 16 kHz float32 samples in [-1,1], padded/cropped to window_samples with the speech centred. Apply softmax to the logits. Treat top probability < threshold, or the silence label, as 'not recognised'."
+}

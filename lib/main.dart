@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import 'voice_screen.dart';
+
 import 'database_helper.dart';
 import 'services/translation_engine.dart'; // Added engine import
 
@@ -73,8 +75,11 @@ class HomeScreen extends StatelessWidget {
                 context,
                 title: 'V O I C E',
                 onTap: () {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(content: Text('Voice Engine coming soon!')),
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => const VoiceTranslationScreen(),
+                    ),
                   );
                 },
               ),
