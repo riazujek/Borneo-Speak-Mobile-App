@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+
 import 'package:flutter/services.dart';
 import 'package:onnxruntime/onnxruntime.dart';
 // Use your SentencePiece package ONLY for splitting into string pieces.
@@ -18,6 +19,7 @@ class BorneoSpeakNMT {
   static const int padId =
       54795; // = vocab_size - 1 for opus-mt-id-en; CHECK config.json
   static const int maxLen = 128;
+  List<int> debugEncode(String text) => _encodeToIds(text);
 
   Future<void> initializeEngine() async {
     OrtEnv.instance.init();

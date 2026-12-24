@@ -40,15 +40,27 @@ class DatabaseHelper {
     return await openDatabase(path);
   }
 
-  // Zero-latency search query
+  // Search: exact match first, then words that start with the query,
+  // then anything that contains it. Shorter words come before longer ones.
   Future<List<Map<String, dynamic>>> searchWord(String query) async {
     final db = await instance.database;
-    // Uses the SQLite index we created earlier for instant lookups
-    return await db.query(
-      'dictionary',
-      where: 'iban_word LIKE ?',
-      whereArgs: ['%$query%'],
-      limit: 20,
+    final q = query.trim().toLowerCase();
+    if (q.isEmpty) return [];
+
+    return await db.rawQuery(
+      '''
+      SELECT * FROM dictionary
+      WHERE LOWER(iban_word) LIKE ?
+      ORDER BY
+        CASE
+          WHEN LOWER(iban_word) = ? THEN 0
+          WHEN LOWER(iban_word) LIKE ? THEN 1
+          ELSE 2
+        END,
+        LENGTH(iban_word)
+      LIMIT 20
+      ''',
+      ['%$q%', q, '$q%'],
     );
   }
 

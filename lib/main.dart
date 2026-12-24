@@ -1,13 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import 'saved_dictionary.dart';
+
 import 'voice_screen.dart';
 
 import 'database_helper.dart';
 import 'services/translation_engine.dart'; // Added engine import
 
-void main() {
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await BookmarkManager.load();
   runApp(const BorneoSpeakApp());
 }
 
@@ -403,24 +406,21 @@ class ResultScreen extends StatelessWidget {
                 _buildActionIcon(
                   Icons.bookmark_border,
                   'Save to Dictionary',
-                  () {
-                    final bookmark = {
-                      'iban': originalText,
-                      'english': translatedText,
-                    };
-
-                    if (!BookmarkManager.savedWords.any(
-                      (w) => w['iban'] == originalText,
-                    )) {
-                      BookmarkManager.savedWords.add(bookmark);
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(content: Text('Saved to Dictionary!')),
-                      );
-                    } else {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(content: Text('Already in Dictionary!')),
-                      );
-                    }
+                  () async {
+                    final added = await BookmarkManager.add(
+                      originalText,
+                      translatedText,
+                    );
+                    if (!context.mounted) return;
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(
+                        content: Text(
+                          added
+                              ? 'Saved to Dictionary!'
+                              : 'Already in Dictionary!',
+                        ),
+                      ),
+                    );
                   },
                 ),
               ],
@@ -443,88 +443,6 @@ class ResultScreen extends StatelessWidget {
           Text(label, style: const TextStyle(color: Colors.grey, fontSize: 12)),
         ],
       ),
-    );
-  }
-}
-
-class BookmarkManager {
-  static List<Map<String, String>> savedWords = [];
-}
-
-// ==========================================
-// SCREEN 4: SAVED DICTIONARY
-// ==========================================
-class SavedDictionaryScreen extends StatefulWidget {
-  const SavedDictionaryScreen({Key? key}) : super(key: key);
-
-  @override
-  State<SavedDictionaryScreen> createState() => _SavedDictionaryScreenState();
-}
-
-class _SavedDictionaryScreenState extends State<SavedDictionaryScreen> {
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        backgroundColor: Colors.transparent,
-        elevation: 0,
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: Colors.grey),
-          onPressed: () => Navigator.pop(context),
-        ),
-        title: const Text(
-          'S A V E D  D I C T I O N A R Y',
-          style: TextStyle(
-            fontSize: 12,
-            fontWeight: FontWeight.bold,
-            letterSpacing: 2,
-            color: Colors.grey,
-          ),
-        ),
-        centerTitle: true,
-      ),
-      body: BookmarkManager.savedWords.isEmpty
-          ? const Center(
-              child: Text(
-                "No words saved yet.",
-                style: TextStyle(color: Colors.grey, fontSize: 16),
-              ),
-            )
-          : ListView.separated(
-              padding: const EdgeInsets.all(32),
-              itemCount: BookmarkManager.savedWords.length,
-              separatorBuilder: (context, index) =>
-                  const Divider(color: Colors.white24, height: 40),
-              itemBuilder: (context, index) {
-                final word = BookmarkManager.savedWords[index];
-                return Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text(
-                      word['iban'] ?? '',
-                      style: const TextStyle(
-                        fontSize: 20,
-                        fontWeight: FontWeight.bold,
-                        color: Colors.white,
-                      ),
-                    ),
-                    Expanded(
-                      child: Text(
-                        word['english'] ?? '',
-                        textAlign: TextAlign.right,
-                        style: const TextStyle(
-                          fontSize: 18,
-                          color: Color(0xFFC06C50),
-                          fontWeight: FontWeight.w500,
-                        ),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                    ),
-                  ],
-                );
-              },
-            ),
     );
   }
 }
